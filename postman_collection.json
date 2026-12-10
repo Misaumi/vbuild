@@ -1,0 +1,136 @@
+{
+  "info": {
+    "name": "ВышBuild",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "reportId",
+      "value": ""
+    },
+    {
+      "key": "fileId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Сдать работу",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base}}/submissions",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "submissions"
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "student",
+              "value": "Иванов Иван",
+              "type": "text"
+            },
+            {
+              "key": "assignment",
+              "value": "hw3",
+              "type": "text"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.collectionVariables.set('reportId', r.id);",
+              "pm.collectionVariables.set('fileId', r.file_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Отчёт по сдаче",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/reports/{{reportId}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "reports",
+            "{{reportId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Отчёты по заданию",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/assignments/hw3/reports",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "assignments",
+            "hw3",
+            "reports"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Карточка задания (HTML)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/assignments/hw3/card",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "assignments",
+            "hw3",
+            "card"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Скачать файл",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/files/{{fileId}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "files",
+            "{{fileId}}"
+          ]
+        }
+      }
+    }
+  ]
+}
